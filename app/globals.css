@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — palette taken from the N logo: deep navy base with
+   neon cyan / blue / violet / magenta / teal. Dark-only theme.
+   Semantic tokens only (no raw hex inside components).
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  --background: #0a0a12;
+  --foreground: #f4f4fb;
+  --card: #11111c;
+  --card-foreground: #f4f4fb;
+  --primary: #f4f4fb; /* solid light buttons */
+  --on-primary: #0a0a12;
+  --secondary: #c4c5e0;
+  --accent: #22d3ee; /* neon cyan — hovers, badges, focus accents */
+  --on-accent: #0a0a12;
+  --muted: #1b1b2b;
+  --muted-foreground: #a5a6c0;
+  --border: #2a2a40; /* decorative hairlines */
+  --control: #6b6c8f; /* borders of interactive controls (≥3:1) */
+  --destructive: #fb7185;
+  --ring: #67e8f9;
+  --stage: #e6e7ef; /* product-photo backdrop: stays light so white mockups blend in */
+  --inverse: #13112e; /* deep indigo bands */
+  --on-inverse: #f4f4fb;
+
+  /* the logo's gradient: cyan → indigo → magenta → teal */
+  --brand-gradient: linear-gradient(100deg, #38bdf8 0%, #818cf8 32%, #e879f9 66%, #34d399 100%);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* decelerate on enter */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1); /* accelerate on exit */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-stage: var(--stage);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* sticky header must never cover an anchor target */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Visible keyboard focus everywhere (2px, high contrast). Never removed. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  [data-surface="inverse"] {
+    --ring: var(--on-inverse);
+  }
+  button,
+  [role="button"],
+  summary,
+  label[for],
+  select,
+  a[href] {
+    cursor: pointer;
+    touch-action: manipulation; /* removes the 300ms tap delay */
+  }
+  button:disabled,
+  input:disabled + label {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* Typography roles ---------------------------------------------------- */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Brand gradient text (headline accents, footer wordmark) */
+@utility brand-text {
+  background-image: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-inline-end: 0.08em; /* stops italic overhang being clipped */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Static ambient glows (decorative, no motion) */
+.hero-glow {
+  background-image:
+    radial-gradient(55% 520px at 80% 300px, rgba(129, 140, 248, 0.26), transparent 70%),
+    radial-gradient(40% 420px at 8% 80px, rgba(232, 121, 249, 0.14), transparent 70%);
+  background-repeat: no-repeat;
+}
+.story-glow {
+  background-image:
+    radial-gradient(60% 90% at 88% 15%, rgba(232, 121, 249, 0.24), transparent 62%),
+    radial-gradient(50% 80% at 8% 95%, rgba(56, 189, 248, 0.2), transparent 62%);
+}
+
+/* Motion ---------------------------------------------------------------
+   transform/opacity only; exit faster than enter; reduced-motion respected. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility reveal {
+  animation: rise 520ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.drawer-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-in);
+}
+.drawer-overlay[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 320ms var(--ease-out);
+}
+.drawer-panel {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 200ms var(--ease-in),
+    visibility 0s linear 200ms;
+}
+.drawer-panel[data-open="true"] {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 320ms var(--ease-out),
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* <details> marker reset (we draw our own +/−) */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

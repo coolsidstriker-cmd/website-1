@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img">
+<defs>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".25" stop-color="#000" stop-opacity="0"/>
+<stop offset=".75" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+</linearGradient>
+<filter id="drop" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".22"/></filter>
+
+</defs>
+<g filter="url(#drop)"><path d="M240.0 80.0 L140.0 112.0 L60.0 218.0 L122.0 252.0 L178.0 205.0 L170.0 650.0 L430.0 650.0 L422.0 205.0 L478.0 252.0 L540.0 218.0 L460.0 112.0 L360.0 80.0 Z" fill="#8C8A85" stroke="#000" stroke-opacity=".12" stroke-width="1.5" stroke-linejoin="round"/></g>
+<path d="M240.0 80.0 L140.0 112.0 L60.0 218.0 L122.0 252.0 L178.0 205.0 L170.0 650.0 L430.0 650.0 L422.0 205.0 L478.0 252.0 L540.0 218.0 L460.0 112.0 L360.0 80.0 Z" fill="url(#shade)"/>
+<path d="M240 80 Q300 128 360 80" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="12" stroke-linecap="round"/>
+<path d="M240 80 Q300 128 360 80" fill="none" stroke="#8C8A85" stroke-width="7" stroke-linecap="round"/>
+<path d="M170 628 L430 628" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
+<text x="222" y="232" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="20" fill="#161413" text-anchor="start" letter-spacing="4" textLength="108" lengthAdjust="spacingAndGlyphs" >STATIC</text>
+<circle cx="378" cy="224" r="9" fill="none" stroke="#161413" stroke-width="3"/>
+<circle cx="378" cy="224" r="3" fill="#161413"/>
+</svg>

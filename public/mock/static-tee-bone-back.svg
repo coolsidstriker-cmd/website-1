@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img">
+<defs>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".25" stop-color="#000" stop-opacity="0"/>
+<stop offset=".75" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+</linearGradient>
+<filter id="drop" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".22"/></filter>
+
+</defs>
+<g filter="url(#drop)"><path d="M240.0 80.0 L140.0 112.0 L60.0 218.0 L122.0 252.0 L178.0 205.0 L170.0 650.0 L430.0 650.0 L422.0 205.0 L478.0 252.0 L540.0 218.0 L460.0 112.0 L360.0 80.0 Z" fill="#E8E1D1" stroke="#000" stroke-opacity=".12" stroke-width="1.5" stroke-linejoin="round"/></g>
+<path d="M240.0 80.0 L140.0 112.0 L60.0 218.0 L122.0 252.0 L178.0 205.0 L170.0 650.0 L430.0 650.0 L422.0 205.0 L478.0 252.0 L540.0 218.0 L460.0 112.0 L360.0 80.0 Z" fill="url(#shade)"/>
+<path d="M240 80 Q300 104 360 80" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="12" stroke-linecap="round"/>
+<path d="M240 80 Q300 104 360 80" fill="none" stroke="#E8E1D1" stroke-width="7" stroke-linecap="round"/>
+<path d="M170 628 L430 628" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
+<text x="300" y="250" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="74" fill="#161413" text-anchor="middle" letter-spacing="-2" textLength="216" lengthAdjust="spacingAndGlyphs" >STATIC</text>
+<text x="300" y="336" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="74" fill="#161413" text-anchor="middle" letter-spacing="-2" textLength="216" lengthAdjust="spacingAndGlyphs" >NOISE</text>
+<rect x="196" y="420" width="208" height="5" fill="#161413"/>
+<text x="300" y="456" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="700" font-size="14" fill="#161413" text-anchor="middle" letter-spacing="5" textLength="208" lengthAdjust="spacingAndGlyphs" >PRINTED ON DEMAND</text>
+</svg>
