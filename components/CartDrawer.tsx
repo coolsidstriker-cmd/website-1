@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { createCheckoutSession } from "@/app/actions/checkout";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "./CartProvider";
 import { CloseIcon, MinusIcon, PlusIcon } from "./icons";
@@ -11,6 +12,40 @@ export default function CartDrawer() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [notice, setNotice] = useState("");
+  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  function handleCheckout() {
+    setNotice("");
+    setFallbackUrl(null);
+
+    // Stripe Checkout can't render inside an iframe (e.g. an embedded preview), so open it in a new tab there.
+    // The tab is opened synchronously so popup blockers treat it as part of the click.
+    const isFramed = window.self !== window.top;
+    const popup = isFramed ? window.open("", "_blank") : null;
+
+    startTransition(async () => {
+      const result = await createCheckoutSession(
+        lines.map(({ productId, variantId, qty }) => ({ productId, variantId, qty })),
+      );
+
+      if (!result.ok) {
+        popup?.close();
+        setNotice(result.error);
+        return;
+      }
+
+      if (!isFramed) {
+        window.location.assign(result.url);
+      } else if (popup) {
+        popup.location.href = result.url;
+        setNotice("Checkout opened in a new tab.");
+      } else {
+        setNotice("Your browser blocked the checkout window.");
+        setFallbackUrl(result.url);
+      }
+    });
+  }
 
   // Accessibility: while open, (1) move focus into the drawer, (2) make the rest of the page
   // inert so Tab can't leave it, (3) close on Escape, (4) give focus back to what opened it.
@@ -60,6 +95,7 @@ export default function CartDrawer() {
       site?.removeAttribute("inert");
       document.body.style.overflow = "";
       setNotice("");
+      setFallbackUrl(null);
       opener?.focus?.();
     };
   }, [isOpen, closeCart]);
@@ -195,17 +231,25 @@ export default function CartDrawer() {
               <p className="mt-1 text-sm text-muted-foreground">Shipping and taxes are calculated at checkout.</p>
               <button
                 type="button"
-                onClick={() =>
-                  setNotice(
-                    "Checkout isn't connected yet — this storefront is a preview. Connect a payment provider (e.g. Stripe) to take orders.",
-                  )
-                }
-                className="mt-4 min-h-12 w-full bg-primary px-6 font-mono text-sm uppercase tracking-[0.14em] text-on-primary transition-colors duration-200 hover:bg-accent hover:text-on-accent"
+                onClick={handleCheckout}
+                disabled={isPending}
+                aria-busy={isPending}
+                className="mt-4 min-h-12 w-full bg-primary px-6 font-mono text-sm uppercase tracking-[0.14em] text-on-primary transition-colors duration-200 hover:bg-accent hover:text-on-accent disabled:opacity-60"
               >
-                Checkout
+                {isPending ? "Redirecting…" : "Checkout"}
               </button>
               <p role="status" className="mt-3 text-sm text-muted-foreground">
-                {notice}
+                {notice}{" "}
+                {fallbackUrl && (
+                  <a
+                    href={fallbackUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-accent"
+                  >
+                    Open checkout
+                  </a>
+                )}
               </p>
             </div>
           </>

@@ -30,6 +30,7 @@ type CartContextValue = {
   addItem: (item: NewCartItem) => void;
   setQty: (key: string, qty: number) => void;
   removeItem: (key: string) => void;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -78,6 +79,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lines, hydrated]);
 
+  // Keep other tabs in sync (e.g. the bag empties after paying in the Stripe Checkout tab).
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== STORAGE_KEY) return;
+      try {
+        const parsed: unknown = e.newValue ? JSON.parse(e.newValue) : [];
+        setLines(Array.isArray(parsed) ? parsed.filter(isLine) : []);
+      } catch {
+        /* ignore corrupt values */
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
 
@@ -103,6 +119,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setLines((prev) => prev.filter((l) => l.key !== key));
   }, []);
 
+  const clearCart = useCallback(() => setLines([]), []);
+
   const value = useMemo<CartContextValue>(
     () => ({
       lines,
@@ -114,8 +132,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       addItem,
       setQty,
       removeItem,
+      clearCart,
     }),
-    [lines, isOpen, openCart, closeCart, addItem, setQty, removeItem],
+    [lines, isOpen, openCart, closeCart, addItem, setQty, removeItem, clearCart],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
