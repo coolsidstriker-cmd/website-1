@@ -14,11 +14,11 @@ export default async function Home() {
       <Header />
 
       <main id="top">
-        {/* Slide 1: Exact Full-Bleed Hero Image with Clickable SHOP NOW Overlay */}
+        {/* Slide 1: Exact Full-Bleed Hero Image */}
         <section className="relative w-full overflow-hidden border-b border-border/60 bg-[#050508]">
           <div className="relative mx-auto aspect-video w-full max-w-[1920px]">
             <Image
-              src="/slide-1.png"
+              src="/image.png_87868c9f.jpg"
               alt="NOCTURN cyberpunk alleyway streetwear banner"
               fill
               priority
@@ -28,7 +28,7 @@ export default async function Home() {
             />
             <h1 className="sr-only">{SITE.name}</h1>
 
-            {/* Invisible clickable link positioned directly over the SHOP NOW button in the image */}
+            {/* Clickable hotspot directly over the SHOP NOW button in the image */}
             <a
               href="#shop"
               aria-label="Shop Now"
@@ -41,12 +41,12 @@ export default async function Home() {
         <StorefrontCatalog catalog={catalog} />
       </main>
 
-      {/* Slide 4: Chrome Footer using slide-4.png */}
+      {/* Slide 4: Chrome Footer */}
       <footer className="border-t border-border bg-[#050508]">
         <div className="mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8">
           <div className="relative mx-auto h-28 w-full max-w-3xl overflow-hidden border-b border-border/80 pb-10 sm:h-36">
             <Image
-              src="/slide-4.png"
+              src="/make_this_a_2d_photo_8a63aa5f.jpg"
               alt={SITE.name}
               fill
               unoptimized
