@@ -88,15 +88,15 @@ export default function ProductCard({ product, index }: { product: Product; inde
       colorName: activeColor?.name,
       size: selectedVariant.size,
       price: selectedVariant.price,
-      image: primary,
+           image: primary,
     });
   }
 
   return (
     <article
-      className="cyber-card flex flex-col overflow-hidden rounded-xl"={{ "--i": Math.min(index, 5) } as CSSProperties}
+      style={{ "--i": Math.min(index, 5) } as CSSProperties}
+      className="cyber-card flex flex-col overflow-hidden rounded-xl"
     >
-      {/* Image stage — hover swaps to the alternate view; a button covers touch + keyboard */}
       <div className="group/img relative aspect-[4/5] overflow-hidden bg-stage">
         {primary && (
           <Image
@@ -140,7 +140,7 @@ export default function ProductCard({ product, index }: { product: Product; inde
             aria-label={`Show alternate view of ${product.title}`}
             className="absolute bottom-3 right-3 grid size-11 place-items-center border border-control bg-background text-foreground opacity-0 transition-opacity duration-200 focus-visible:opacity-100 group-hover/img:opacity-100 [@media(hover:none)]:opacity-100"
           >
-            <SwapIcon />
+            {SwapIcon({})}
           </button>
         )}
       </div>
@@ -235,32 +235,28 @@ export default function ProductCard({ product, index }: { product: Product; inde
         )}
 
         <div className="mt-auto pt-1">
-        <p id={`${uid}-error`} role="alert" className="mt-3 min-h-5 text-sm font-medium text-destructive">
-          {error}
-        </p>
+          <p id={`${uid}-error`} role="alert" className="mt-3 min-h-5 text-sm font-medium text-destructive">
+            {error}
+          </p>
 
-        <button
-          type="button"
-          onClick={handleAdd}
-          disabled={allSoldOut}
-          className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 bg-primary px-6 font-mono text-sm uppercase tracking-[0.14em] text-on-primary transition-colors duration-200 hover:bg-accent hover:text-on-accent active:translate-y-px disabled:bg-muted disabled:text-muted-foreground disabled:hover:bg-muted disabled:hover:text-muted-foreground"
-        >
-          <BagIcon />
-          {allSoldOut ? "Sold out" : "Add to bag"}
-        </button>
+          <button
+            type="button"
+            onClick={handleAdd}
+            disabled={allSoldOut}
+            className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 bg-primary px-6 font-mono text-sm uppercase tracking-[0.14em] text-on-primary transition-colors duration-200 hover:bg-accent hover:text-on-accent active:translate-y-px disabled:bg-muted disabled:text-muted-foreground"
+          >
+            {BagIcon({})}
+            {allSoldOut ? "Sold out" : "Add to bag"}
+          </button>
 
-        {product.description && (
-          <details className="group mt-4 border-t border-border pt-1">
-            <summary className="label-mono flex min-h-11 items-center justify-between">
-              <span>Details</span>
-              <span aria-hidden="true" className="text-lg leading-none group-open:hidden">+</span>
-              <span aria-hidden="true" className="hidden text-lg leading-none group-open:inline">−</span>
-            </summary>
-            <p className="whitespace-pre-line pb-3 text-sm leading-relaxed text-muted-foreground">
-              {product.description}
-            </p>
-          </details>
-        )}
+          {product.description && (
+            <div className="mt-4 border-t border-border pt-3">
+              <p className="label-mono text-muted-foreground">Details</p>
+              <p className="mt-2 whitespace-pre-line pb-2 text-sm leading-relaxed text-muted-foreground">
+                {product.description}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </article>
