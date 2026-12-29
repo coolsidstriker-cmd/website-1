@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Header from "@/components/Header";
 import StorefrontCatalog from "@/components/StorefrontCatalog";
-import { ArrowRightIcon } from "@/components/icons";
 import { getCatalog } from "@/lib/printify";
 import { SITE } from "@/lib/site";
 
@@ -15,44 +14,26 @@ export default async function Home() {
       <Header />
 
       <main id="top">
-        {/* Slide 1: Split Cyberpunk Hero using slide-1.png */}
-        <section className="relative min-h-[82vh] overflow-hidden border-b border-border/60">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[60%]">
+        {/* Slide 1: Exact Full-Bleed Hero Image with Clickable SHOP NOW Overlay */}
+        <section className="relative w-full overflow-hidden border-b border-border/60 bg-[#050508]">
+          <div className="relative mx-auto aspect-video w-full max-w-[1920px]">
             <Image
               src="/slide-1.png"
-              alt="NOCTURN streetwear hoodie in neon alleyway"
+              alt="NOCTURN cyberpunk alleyway streetwear banner"
               fill
               priority
               unoptimized
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className="object-cover object-left"
+              sizes="100vw"
+              className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#050508]/60 to-[#050508]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-transparent to-[#050508]/30" />
-          </div>
+            <h1 className="sr-only">{SITE.name}</h1>
 
-          <div className="relative mx-auto grid min-h-[82vh] max-w-7xl items-center px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="hidden lg:col-span-6 lg:block" />
-            <div className="flex flex-col items-center text-center lg:col-span-6">
-              <Image
-                src="/logo-mark.png"
-                alt={`${SITE.name} 3D emblem`}
-                width={260}
-                height={260}
-                unoptimized
-                className="size-44 object-contain sm:size-56 lg:size-64"
-              />
-              <h1 className="display mt-4 text-3xl tracking-[0.28em] text-foreground sm:text-5xl">
-                {SITE.name}
-              </h1>
-              <a
-                href="#shop"
-                className="cyber-ring display mt-8 inline-flex items-center gap-3 rounded-full px-8 py-3.5 text-xs tracking-[0.2em] text-foreground shadow-[0_0_30px_rgba(34,211,238,0.3)] hover:text-accent sm:text-sm"
-              >
-                SHOP NOW
-                <ArrowRightIcon />
-              </a>
-            </div>
+            {/* Invisible clickable link positioned directly over the SHOP NOW button in the image */}
+            <a
+              href="#shop"
+              aria-label="Shop Now"
+              className="absolute bottom-[8.5%] right-[13%] h-[11%] w-[24%] rounded-full transition-shadow duration-200 hover:shadow-[0_0_35px_rgba(34,211,238,0.65)] focus-visible:outline-2 focus-visible:outline-accent"
+            />
           </div>
         </section>
 
