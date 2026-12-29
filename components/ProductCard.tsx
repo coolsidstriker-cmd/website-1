@@ -94,8 +94,7 @@ export default function ProductCard({ product, index }: { product: Product; inde
 
   return (
     <article
-      className="reveal flex flex-col border border-border bg-card text-card-foreground transition-colors duration-200 hover:border-accent"
-      style={{ "--i": Math.min(index, 5) } as CSSProperties}
+      className="cyber-card flex flex-col overflow-hidden rounded-xl"={{ "--i": Math.min(index, 5) } as CSSProperties}
     >
       {/* Image stage — hover swaps to the alternate view; a button covers touch + keyboard */}
       <div className="group/img relative aspect-[4/5] overflow-hidden bg-stage">
