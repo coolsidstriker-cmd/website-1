@@ -1,13 +1,9 @@
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Inter, JetBrains_Mono, Orbitron } from "next/font/google";
 
-// Self-hosted by Next at build time (no external font requests for your visitors).
-// Pairing from ui-ux-pro-max "Classic Elegant" (Playfair Display + Inter),
-// plus a mono face for prices, sizes and labels (tabular figures).
-
-export const display = Playfair_Display({
+export const display = Orbitron({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  weight: ["600", "700", "800", "900"],
+  variable: "--font-orbitron",
   display: "swap",
 });
 
