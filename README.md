@@ -22,3 +22,4 @@ After changing `.env.local`, stop the server (Ctrl+C) and run `npm run dev` agai
 - Troubleshooting: `npm.ps1 cannot be loaded` → run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
   Port in use → `npm run dev -- -p 3001`.
 - Never share or commit your token (`.env.local` is git-ignored).
+
