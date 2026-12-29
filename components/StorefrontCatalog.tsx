@@ -1,0 +1,150 @@
+"use client";
+
+import Image from "next/image";
+import { useMemo, useState } from "react";
+import type { CatalogResult, Product } from "@/lib/types";
+import ProductCard from "./ProductCard";
+
+type CategoryKey = "all" | "tshirts" | "hoodies" | "household";
+
+const CATEGORIES: {
+  key: Exclude<CategoryKey, "all">;
+  label: string;
+  objectPos: string;
+  keywords: string[];
+}[] = [
+  {
+    key: "tshirts",
+    label: "TSHIRTS",
+    objectPos: "17% 44%",
+    keywords: ["tee", "t-shirt", "tshirt", "shirt", "top"],
+  },
+  {
+    key: "hoodies",
+    label: "HOODIES",
+    objectPos: "50% 44%",
+    keywords: ["hoodie", "sweatshirt", "crewneck", "pullover", "fleece", "jacket"],
+  },
+  {
+    key: "household",
+    label: "HOUSEHOLD ITEMS",
+    objectPos: "83% 44%",
+    keywords: ["mug", "cup", "bottle", "pillow", "blanket", "poster", "canvas", "mat", "candle", "towel", "home"],
+  },
+];
+
+function matchesCategory(product: Product, category: CategoryKey): boolean {
+  if (category === "all") return true;
+  const cat = CATEGORIES.find((c) => c.key === category);
+  if (!cat) return true;
+  const haystack = `${product.title} ${product.description ?? ""}`.toLowerCase();
+  return cat.keywords.some((kw) => haystack.includes(kw));
+}
+
+export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult }) {
+  const [selected, setSelected] = useState<CategoryKey>("all");
+
+  const filteredProducts = useMemo(
+    () => catalog.products.filter((p) => matchesCategory(p, selected)),
+    [catalog.products, selected],
+  );
+
+  const toggleCategory = (key: Exclude<CategoryKey, "all">) => {
+    setSelected((prev) => (prev === key ? "all" : key));
+  };
+
+  return (
+    <>
+      <section id="categories" aria-label="Product categories" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-3 sm:gap-8">
+          {CATEGORIES.map((cat) => {
+            const active = selected === cat.key;
+            return (
+              <button
+                key={cat.key}
+                type="button"
+                onClick={() => toggleCategory(cat.key)}
+                aria-pressed={active}
+                className="group flex flex-col items-center text-center focus-visible:outline-none"
+              >
+                <div
+                  className={`cyber-ring relative size-52 overflow-hidden rounded-full sm:size-56 lg:size-64 ${
+                    active ? "shadow-[0_0_40px_rgba(34,211,238,0.45)]" : "opacity-90 group-hover:opacity-100"
+                  }`}
+                >
+                  <Image
+                    src="/slide-2.png"
+                    alt={cat.label}
+                    fill
+                    unoptimized
+                    sizes="256px"
+                    style={{ objectPosition: cat.objectPos }}
+                    className="scale-[3.3] object-cover"
+                  />
+                </div>
+                <span
+                  className={`display mt-6 text-base tracking-[0.18em] sm:text-lg ${
+                    active ? "text-accent" : "text-foreground group-hover:text-accent"
+                  }`}
+                >
+                  {cat.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {selected !== "all" && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setSelected("all")}
+              className="label-mono border border-border bg-card px-4 py-2 text-muted-foreground hover:border-accent hover:text-foreground"
+            >
+              Show all items ({catalog.products.length})
+            </button>
+          </div>
+        )}
+      </section>
+
+      <section id="shop" aria-labelledby="shop-title" className="mx-auto max-w-7xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+        <div className="mb-10 flex items-center justify-between border-b border-border pb-4">
+          <h2 id="shop-title" className="display text-lg tracking-[0.2em] sm:text-xl">
+            {selected === "all" ? "ALL DROPS" : CATEGORIES.find((c) => c.key === selected)?.label}
+          </h2>
+          <p className="label-mono text-muted-foreground">
+            {String(filteredProducts.length).padStart(2, "0")} ITEMS
+          </p>
+        </div>
+
+        {catalog.source === "mock" && (
+          <div role="note" className="mb-8 border border-dashed border-accent/60 bg-card p-4 text-sm text-muted-foreground">
+            <span className="label-mono mr-2 text-accent">Preview mode:</span>
+            {catalog.error
+              ? `Couldn't load Printify products (${catalog.error}). Showing sample items.`
+              : "Showing sample products. Add PRINTIFY_API_TOKEN to your environment variables to sync your live Printify shop."}
+          </div>
+        )}
+
+        {filteredProducts.length === 0 ? (
+          <div className="border border-border bg-card p-12 text-center">
+            <p className="display text-xl">
+              {catalog.products.length === 0 ? "NOTHING LIVE YET" : "NO ITEMS IN THIS CATEGORY"}
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {catalog.products.length === 0
+                ? "Publish a product in Printify and it will appear here automatically within a minute."
+                : "Try selecting another category above or view all items."}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {filteredProducts.map((product, i) => (
+              <ProductCard key={product.id} product={product} index={i} />
+            ))}
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
