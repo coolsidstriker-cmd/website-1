@@ -14,9 +14,9 @@ export default async function Home() {
       <Header />
 
       <main id="top">
-        {/* Slide 1: Full-Bleed Hero Image */}
+        {/* Slide 1: Full-Viewport Hero Image Fitted Below Navbar */}
         <section className="relative w-full overflow-hidden border-b border-border/60 bg-[#050508]">
-          <div className="relative mx-auto aspect-video w-full max-w-[1920px]">
+          <div className="relative mx-auto h-[calc(100svh-5rem)] min-h-[520px] max-h-[900px] w-full max-w-[1920px]">
             <Image
               src="/image_0a897ba5.jpg"
               alt="NOCTURN cyberpunk alleyway streetwear banner"
