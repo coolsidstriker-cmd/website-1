@@ -32,7 +32,7 @@ export default async function Home() {
             <a
               href="#shop"
               aria-label="Shop Now"
-              className="absolute bottom-[13%] right-[11.2%] h-[11%] w-[25.5%] rounded-full border border-transparent transition-all duration-300 hover:scale-[1.02] hover:border-cyan-300/60 hover:bg-cyan-400/10 hover:shadow-[0_0_32px_rgba(34,211,238,0.65),0_0_60px_rgba(192,132,252,0.45)] focus-visible:outline-2 focus-visible:outline-accent"
+              className="absolute bottom-[13.6%] right-[13.2%] h-[10.4%] w-[23.5%] rounded-full border border-transparent transition-all duration-300 hover:scale-[1.02] hover:border-cyan-300/60 hover:bg-cyan-400/10 hover:shadow-[0_0_32px_rgba(34,211,238,0.65),0_0_60px_rgba(192,132,252,0.45)] focus-visible:outline-2 focus-visible:outline-accent"
             />
           </div>
         </section>
