@@ -18,7 +18,7 @@ export default async function Home() {
         <section className="relative w-full overflow-hidden border-b border-border/60 bg-[#050508]">
           <div className="relative mx-auto aspect-video w-full max-w-[1920px]">
             <Image
-              src="/YOUR_NEW_HERO_FILENAME.png"
+              src="/image.png_c53123ae.jpg"
               alt="NOCTURN cyberpunk alleyway streetwear banner"
               fill
               priority
@@ -92,7 +92,6 @@ export default async function Home() {
           </p>
         </div>
       </footer>
-      
     </>
   );
 }
