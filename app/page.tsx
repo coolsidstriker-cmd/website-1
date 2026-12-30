@@ -28,11 +28,11 @@ export default async function Home() {
             />
             <h1 className="sr-only">{SITE.name}</h1>
 
-            {/* Clickable hotspot locked directly over the SHOP NOW pill */}
+            {/* Clickable hotspot locked directly onto the SHOP NOW pill with neon border glow */}
             <a
               href="#shop"
               aria-label="Shop Now"
-              className="absolute bottom-[13.5%] right-[13.1%] h-[10.8%] w-[23.9%] rounded-full border border-transparent transition-all duration-300 hover:scale-[1.02] hover:border-cyan-300/60 hover:bg-cyan-400/10 hover:shadow-[0_0_32px_rgba(34,211,238,0.65),0_0_60px_rgba(192,132,252,0.45)] focus-visible:outline-2 focus-visible:outline-accent"
+              className="absolute bottom-[13.1%] right-[13.0%] h-[11.1%] w-[24.1%] rounded-full border border-transparent transition-all duration-300 hover:border-cyan-300/70 hover:bg-cyan-400/10 hover:shadow-[0_0_35px_rgba(34,211,238,0.75),0_0_65px_rgba(192,132,252,0.55)] focus-visible:outline-2 focus-visible:outline-accent"
             />
           </div>
         </section>
