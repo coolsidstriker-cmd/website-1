@@ -73,7 +73,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                   }`}
                 >
                   <Image
-                    src="/make_a_gradient_instead_of_de978086.jpg"
+                    src="/image.png_87868c9f.jpg"
                     alt={cat.label}
                     fill
                     unoptimized
