@@ -14,11 +14,11 @@ export default async function Home() {
       <Header />
 
       <main id="top">
-        {/* Slide 1: Clean Full-Bleed Hero Image */}
+        {/* Slide 1: Full-Bleed Hero Image */}
         <section className="relative w-full overflow-hidden border-b border-border/60 bg-[#050508]">
           <div className="relative mx-auto aspect-video w-full max-w-[1920px]">
             <Image
-              src="/image.png_c53123ae.jpg"
+              src="/image.png_894827cf.jpg"
               alt="NOCTURN cyberpunk alleyway streetwear banner"
               fill
               priority
