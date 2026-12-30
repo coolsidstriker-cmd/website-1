@@ -18,7 +18,7 @@ export default async function Home() {
         <section className="relative w-full overflow-hidden border-b border-border/60 bg-[#050508]">
           <div className="relative mx-auto aspect-video w-full max-w-[1920px]">
             <Image
-              src="/image.png_87868c9f.jpg"
+              src="/make_this_a_2d_photo_8a63aa5f.jpg"
               alt="NOCTURN cyberpunk alleyway streetwear banner"
               fill
               priority
@@ -46,7 +46,7 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8">
           <div className="relative mx-auto h-28 w-full max-w-3xl overflow-hidden border-b border-border/80 pb-10 sm:h-36">
             <Image
-              src="/make_this_a_2d_photo_8a63aa5f.jpg"
+              src="/make_this_a_2d_photo_807ad389.jpg"
               alt={SITE.name}
               fill
               unoptimized
