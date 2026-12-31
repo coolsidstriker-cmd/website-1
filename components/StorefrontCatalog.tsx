@@ -16,7 +16,7 @@ const CATEGORIES: {
   {
     key: "tshirts",
     label: "TSHIRTS",
-    image: "/Website_badge_featuring_t-shirt_6f55ca3f.jpg",
+    image: "/Website_badge_featuring_t-shirt_53021aab.jpg",
     keywords: ["tee", "t-shirt", "tshirt", "shirt", "top"],
   },
   {
@@ -28,7 +28,7 @@ const CATEGORIES: {
   {
     key: "household",
     label: "HOUSEHOLD ITEMS",
-    image: "/Circular_badge_with_HOME_text_ce59ca0a.jpg",
+    image: "/Circular_badge_with_HOME_text_b45c304c.jpg",
     keywords: ["mug", "cup", "bottle", "pillow", "blanket", "poster", "canvas", "mat", "candle", "towel", "home"],
   },
 ];
