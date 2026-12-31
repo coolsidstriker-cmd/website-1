@@ -47,7 +47,7 @@ export default async function Home() {
           {/* Full uncropped 3D chrome wordmark blended seamlessly with mix-blend-lighten */}
           <div className="relative mx-auto flex justify-center pb-8">
             <Image
-              src="/footer-logo.jpg"
+              src="/NOCTURN_liquid_chrome_typography…_7f8f86ee.jpg"
               alt={SITE.name}
               width={1200}
               height={360}
