@@ -1,4 +1,4 @@
-      {/* Slide 4: Seamless Chrome NOCTURN Footer */}
+          {/* Slide 4: Seamless Chrome NOCTURN Footer */}
       <footer className="relative overflow-hidden border-t border-border/60 bg-[#050508]">
         <div className="mx-auto max-w-6xl px-6 pb-10 pt-8 sm:px-12 lg:px-20">
           {/* Blended full-width chrome NOCTURN banner with soft edge vignette */}
