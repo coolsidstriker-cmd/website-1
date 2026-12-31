@@ -28,7 +28,7 @@ const CATEGORIES: {
   {
     key: "household",
     label: "HOUSEHOLD ITEMS",
-    image: "/Circular_badge_with_HOME_text_ce59ca0a.jpg",
+    image: "/Circular_badge_with_HOME_text_b45c304c.jpg",
     keywords: ["mug", "cup", "bottle", "pillow", "blanket", "poster", "canvas", "mat", "candle", "towel", "home"],
   },
 ];
@@ -54,8 +54,9 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
   };
 
   return (
-    <>
-      <section id="categories" aria-label="Product categories" className="w-full px-6 pb-8 pt-10 sm:px-12 lg:px-20">
+    <div id="categories" className="flex min-h-[calc(100svh-5rem)] w-full flex-col justify-between px-6 py-10 sm:px-12 lg:px-20">
+      {/* Top Half: 3 Category Circles */}
+      <section aria-label="Product categories" className="my-auto w-full py-4">
         <div className="grid grid-cols-1 justify-items-center gap-8 sm:grid-cols-3 sm:gap-12">
           {CATEGORIES.map((cat) => {
             const active = selected === cat.key;
@@ -108,8 +109,9 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         )}
       </section>
 
-      <section id="shop" aria-labelledby="shop-title" className="w-full px-6 pb-20 pt-2 sm:px-12 lg:px-20">
-        <div className="mb-6 flex items-center justify-between border-b border-border pb-3">
+      {/* Bottom Half: ALL DROPS + Live Printify Grid */}
+      <section id="shop" aria-labelledby="shop-title" className="w-full pt-6">
+        <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
           <h2 id="shop-title" className="display text-lg tracking-[0.2em] sm:text-xl">
             {selected === "all" ? "ALL DROPS" : CATEGORIES.find((c) => c.key === selected)?.label}
           </h2>
@@ -119,7 +121,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         </div>
 
         {catalog.source === "mock" && (
-          <div role="note" className="mb-6 border border-dashed border-accent/60 bg-card p-4 text-sm text-muted-foreground">
+          <div role="note" className="mb-5 border border-dashed border-accent/60 bg-card p-4 text-sm text-muted-foreground">
             <span className="label-mono mr-2 text-accent">Preview mode:</span>
             {catalog.error
               ? `Couldn't load Printify products (${catalog.error}). Showing sample items.`
@@ -128,7 +130,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         )}
 
         {filteredProducts.length === 0 ? (
-          <div className="border border-border bg-card p-8 text-center">
+          <div className="border border-border bg-card p-10 text-center">
             <p className="display text-xl">
               {catalog.products.length === 0 ? "NOTHING LIVE YET" : "NO ITEMS IN THIS CATEGORY"}
             </p>
@@ -146,6 +148,6 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 }
