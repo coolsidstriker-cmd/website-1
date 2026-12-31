@@ -159,3 +159,149 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+/* ==========================================================================
+   Category click animation (everything below is new; nothing above changed)
+   Timings match StorefrontCatalog.tsx (burst) and PageTransition.tsx (wipe)
+   ========================================================================== */
+
+/* ---- 1. Particle burst fired from the clicked circle ---- */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 230%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.burst-flash {
+  position: absolute;
+  inset: 30%;
+  display: block;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(34, 211, 238, 0.55) 35%,
+    rgba(192, 132, 252, 0.25) 60%,
+    transparent 72%
+  );
+  opacity: 0;
+  animation: burst-flash 520ms ease-out forwards;
+}
+
+.burst-rays {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(from 0deg, #22d3ee 0deg 3.6deg, transparent 3.6deg 9deg);
+  -webkit-mask: radial-gradient(circle, transparent 19%, #000 22%, #000 38%, transparent 50%);
+  mask: radial-gradient(circle, transparent 19%, #000 22%, #000 38%, transparent 50%);
+  opacity: 0;
+  animation: burst-rays 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.burst-rays-alt {
+  background: repeating-conic-gradient(from 4deg, #c084fc 0deg 3deg, transparent 3deg 12deg);
+  animation-name: burst-rays-alt;
+  animation-delay: 60ms;
+}
+
+.burst-p {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 9999px;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  opacity: 0;
+  animation: burst-p 760ms cubic-bezier(0.12, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes burst-flash {
+  0% { opacity: 0; transform: scale(0.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+@keyframes burst-rays {
+  0% { opacity: 1; transform: scale(0.82) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.12) rotate(14deg); }
+}
+@keyframes burst-rays-alt {
+  0% { opacity: 1; transform: scale(0.8) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.15) rotate(-10deg); }
+}
+@keyframes burst-p {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(0.2); }
+}
+
+/* ---- 2. Glitch wipe between the two pages (data-phase is set by PageTransition.tsx) ---- */
+.glitch-wipe {
+  background-color: #050508;
+  background-image:
+    radial-gradient(circle at 25% 40%, rgba(34, 211, 238, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 75% 65%, rgba(192, 132, 252, 0.14) 0%, transparent 50%),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
+  opacity: 0;
+}
+.glitch-wipe[data-phase="in"] {
+  animation: wipe-in 250ms ease-out forwards;
+}
+.glitch-wipe[data-phase="hold"] {
+  opacity: 1;
+}
+.glitch-wipe[data-phase="out"] {
+  opacity: 1;
+  pointer-events: none;
+  animation: wipe-out 450ms ease-in forwards;
+}
+.glitch-bar {
+  position: absolute;
+  display: block;
+  background: linear-gradient(90deg, transparent, var(--c), transparent);
+  box-shadow: 0 0 14px var(--c);
+  opacity: 0;
+  animation: glitch-bar 520ms steps(7) infinite;
+}
+
+@keyframes wipe-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wipe-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes glitch-bar {
+  0% { opacity: 0; transform: translateX(-35%) skewX(-30deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(35%) skewX(-30deg); }
+}
+
+/* ---- 3. Product cards stagger in on the category page (ProductCard already sets --i) ---- */
+.reveal-grid > .cyber-card {
+  animation: card-in 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 250ms);
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---- Reduced motion: everything just appears ---- */
+@media (prefers-reduced-motion: reduce) {
+  .burst,
+  .glitch-wipe,
+  .reveal-grid > .cyber-card {
+    animation: none !important;
+  }
+}
