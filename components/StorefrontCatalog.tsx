@@ -68,8 +68,10 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                 className="group flex flex-col items-center text-center focus-visible:outline-none"
               >
                 <div
-                  className={`cyber-ring relative size-52 overflow-hidden rounded-full sm:size-56 lg:size-64 ${
-                    active ? "shadow-[0_0_40px_rgba(34,211,238,0.45)]" : "opacity-90 group-hover:opacity-100"
+                  className={`relative size-52 overflow-hidden rounded-full bg-[#050508] transition-all duration-300 sm:size-56 lg:size-64 ${
+                    active
+                      ? "shadow-[0_0_45px_rgba(34,211,238,0.6),0_0_75px_rgba(192,132,252,0.45)]"
+                      : "opacity-90 group-hover:opacity-100 group-hover:shadow-[0_0_35px_rgba(34,211,238,0.45)]"
                   }`}
                 >
                   <Image
@@ -78,7 +80,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                     fill
                     unoptimized
                     sizes="256px"
-                    className="object-cover object-center"
+                    className="scale-[1.45] object-cover object-center"
                   />
                 </div>
                 <span
