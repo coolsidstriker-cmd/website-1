@@ -55,8 +55,8 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
 
   return (
     <>
-      <section id="categories" aria-label="Product categories" className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 justify-items-center gap-8 sm:grid-cols-3 sm:gap-8">
+      <section id="categories" aria-label="Product categories" className="w-full px-6 pb-8 pt-10 sm:px-12 lg:px-20">
+        <div className="grid grid-cols-1 justify-items-center gap-8 sm:grid-cols-3 sm:gap-12">
           {CATEGORIES.map((cat) => {
             const active = selected === cat.key;
             return (
@@ -68,7 +68,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                 className="group flex flex-col items-center text-center focus-visible:outline-none"
               >
                 <div
-                  className={`relative size-44 overflow-hidden rounded-full bg-[#050508] transition-all duration-300 sm:size-48 lg:size-52 ${
+                  className={`relative size-48 overflow-hidden rounded-full bg-[#050508] transition-all duration-300 sm:size-52 lg:size-60 ${
                     active
                       ? "shadow-[0_0_45px_rgba(34,211,238,0.6),0_0_75px_rgba(192,132,252,0.45)]"
                       : "opacity-90 group-hover:opacity-100 group-hover:shadow-[0_0_35px_rgba(34,211,238,0.45)]"
@@ -79,7 +79,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                     alt={cat.label}
                     fill
                     unoptimized
-                    sizes="208px"
+                    sizes="240px"
                     className="scale-[1.45] object-cover object-center"
                   />
                 </div>
@@ -108,7 +108,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         )}
       </section>
 
-      <section id="shop" aria-labelledby="shop-title" className="mx-auto max-w-7xl px-4 pb-20 pt-2 sm:px-6 lg:px-8">
+      <section id="shop" aria-labelledby="shop-title" className="w-full px-6 pb-20 pt-2 sm:px-12 lg:px-20">
         <div className="mb-6 flex items-center justify-between border-b border-border pb-3">
           <h2 id="shop-title" className="display text-lg tracking-[0.2em] sm:text-xl">
             {selected === "all" ? "ALL DROPS" : CATEGORIES.find((c) => c.key === selected)?.label}
