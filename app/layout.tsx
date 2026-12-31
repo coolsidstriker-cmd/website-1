@@ -3,6 +3,7 @@ import { display, mono, sans } from "./fonts";
 import { SITE } from "@/lib/site";
 import { CartProvider } from "@/components/CartProvider";
 import CartDrawer from "@/components/CartDrawer";
+import { TransitionProvider } from "@/components/PageTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,8 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <CartProvider>
-          {/* Everything inside #site becomes inert while the cart drawer is open (focus trap). */}
-          <div id="site">{children}</div>
+          <TransitionProvider>
+            {/* Everything inside #site becomes inert while the cart drawer is open (focus trap). */}
+            <div id="site">{children}</div>
+          </TransitionProvider>
           <CartDrawer />
         </CartProvider>
       </body>
