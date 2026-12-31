@@ -1,4 +1,4 @@
-  import Image from "next/image";
+import Image from "next/image";
 import Header from "@/components/Header";
 import StorefrontCatalog from "@/components/StorefrontCatalog";
 import { getCatalog } from "@/lib/printify";
@@ -42,23 +42,21 @@ export default async function Home() {
       </main>
 
       {/* Slide 4: Seamless Chrome NOCTURN Footer */}
-      <footer className="relative overflow-hidden border-t border-border/60 bg-[#050508]">
-        <div className="mx-auto max-w-6xl px-6 pb-10 pt-8 sm:px-12 lg:px-20">
-          {/* Blended full-width chrome NOCTURN banner with soft edge vignette */}
-          <div className="relative mx-auto h-32 w-full max-w-4xl overflow-hidden sm:h-40">
+      <footer className="relative overflow-hidden border-t border-border/60">
+        <div className="mx-auto max-w-6xl px-6 pb-12 pt-10 sm:px-12 lg:px-20">
+          {/* Full uncropped 3D chrome wordmark blended seamlessly with mix-blend-lighten */}
+          <div className="relative mx-auto flex justify-center pb-8">
             <Image
-              src="/make_this_a_2d_photo_807ad389.jpg"
+              src="/footer-logo.jpg"
               alt={SITE.name}
-              fill
+              width={1200}
+              height={360}
               unoptimized
-              style={{ objectPosition: "50% 24%" }}
-              className="scale-[1.35] object-cover brightness-110 contrast-125 mix-blend-lighten"
+              className="h-auto w-full max-w-2xl object-contain mix-blend-lighten"
             />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,#050508_88%)]" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#050508] to-transparent" />
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-8 border-t border-border/60 pt-10 text-center sm:grid-cols-3 sm:text-left">
+          <div className="grid grid-cols-1 gap-8 border-t border-border/60 pt-10 text-center sm:grid-cols-3 sm:text-left">
             <div>
               <h2 className="display text-xs tracking-[0.22em] text-foreground">COLLECTIONS</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
