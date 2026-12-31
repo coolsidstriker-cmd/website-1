@@ -28,7 +28,7 @@ const CATEGORIES: {
   {
     key: "household",
     label: "HOUSEHOLD ITEMS",
-    image: "/Circular_badge_with_HOME_text_b45c304c.jpg",
+    image: "/Circular_badge_with_HOME_text_ce59ca0a.jpg",
     keywords: ["mug", "cup", "bottle", "pillow", "blanket", "poster", "canvas", "mat", "candle", "towel", "home"],
   },
 ];
@@ -55,8 +55,8 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
 
   return (
     <>
-      <section id="categories" aria-label="Product categories" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-3 sm:gap-8">
+      <section id="categories" aria-label="Product categories" className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 justify-items-center gap-8 sm:grid-cols-3 sm:gap-8">
           {CATEGORIES.map((cat) => {
             const active = selected === cat.key;
             return (
@@ -68,7 +68,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                 className="group flex flex-col items-center text-center focus-visible:outline-none"
               >
                 <div
-                  className={`relative size-52 overflow-hidden rounded-full bg-[#050508] transition-all duration-300 sm:size-56 lg:size-64 ${
+                  className={`relative size-44 overflow-hidden rounded-full bg-[#050508] transition-all duration-300 sm:size-48 lg:size-52 ${
                     active
                       ? "shadow-[0_0_45px_rgba(34,211,238,0.6),0_0_75px_rgba(192,132,252,0.45)]"
                       : "opacity-90 group-hover:opacity-100 group-hover:shadow-[0_0_35px_rgba(34,211,238,0.45)]"
@@ -79,12 +79,12 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                     alt={cat.label}
                     fill
                     unoptimized
-                    sizes="256px"
+                    sizes="208px"
                     className="scale-[1.45] object-cover object-center"
                   />
                 </div>
                 <span
-                  className={`display mt-6 text-base tracking-[0.18em] sm:text-lg ${
+                  className={`display mt-4 text-sm tracking-[0.18em] sm:text-base ${
                     active ? "text-accent" : "text-foreground group-hover:text-accent"
                   }`}
                 >
@@ -96,11 +96,11 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         </div>
 
         {selected !== "all" && (
-          <div className="mt-8 flex justify-center">
+          <div className="mt-5 flex justify-center">
             <button
               type="button"
               onClick={() => setSelected("all")}
-              className="label-mono border border-border bg-card px-4 py-2 text-muted-foreground hover:border-accent hover:text-foreground"
+              className="label-mono border border-border bg-card px-4 py-1.5 text-muted-foreground hover:border-accent hover:text-foreground"
             >
               Show all items ({catalog.products.length})
             </button>
@@ -108,8 +108,8 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         )}
       </section>
 
-      <section id="shop" aria-labelledby="shop-title" className="mx-auto max-w-7xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">
-        <div className="mb-10 flex items-center justify-between border-b border-border pb-4">
+      <section id="shop" aria-labelledby="shop-title" className="mx-auto max-w-7xl px-4 pb-20 pt-2 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-center justify-between border-b border-border pb-3">
           <h2 id="shop-title" className="display text-lg tracking-[0.2em] sm:text-xl">
             {selected === "all" ? "ALL DROPS" : CATEGORIES.find((c) => c.key === selected)?.label}
           </h2>
@@ -119,7 +119,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         </div>
 
         {catalog.source === "mock" && (
-          <div role="note" className="mb-8 border border-dashed border-accent/60 bg-card p-4 text-sm text-muted-foreground">
+          <div role="note" className="mb-6 border border-dashed border-accent/60 bg-card p-4 text-sm text-muted-foreground">
             <span className="label-mono mr-2 text-accent">Preview mode:</span>
             {catalog.error
               ? `Couldn't load Printify products (${catalog.error}). Showing sample items.`
@@ -128,11 +128,11 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
         )}
 
         {filteredProducts.length === 0 ? (
-          <div className="border border-border bg-card p-12 text-center">
+          <div className="border border-border bg-card p-8 text-center">
             <p className="display text-xl">
               {catalog.products.length === 0 ? "NOTHING LIVE YET" : "NO ITEMS IN THIS CATEGORY"}
             </p>
-            <p className="mt-3 text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               {catalog.products.length === 0
                 ? "Publish a product in Printify and it will appear here automatically within a minute."
                 : "Try selecting another category above or view all items."}
