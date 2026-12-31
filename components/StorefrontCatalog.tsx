@@ -10,25 +10,25 @@ type CategoryKey = "all" | "tshirts" | "hoodies" | "household";
 const CATEGORIES: {
   key: Exclude<CategoryKey, "all">;
   label: string;
-  objectPos: string;
+  image: string;
   keywords: string[];
 }[] = [
   {
     key: "tshirts",
     label: "TSHIRTS",
-    objectPos: "17% 44%",
+    image: "/Website_badge_featuring_t-shirt_6f55ca3f.jpg",
     keywords: ["tee", "t-shirt", "tshirt", "shirt", "top"],
   },
   {
     key: "hoodies",
     label: "HOODIES",
-    objectPos: "50% 44%",
+    image: "/Circular_hoodie_website_badge_67b1e741.jpg",
     keywords: ["hoodie", "sweatshirt", "crewneck", "pullover", "fleece", "jacket"],
   },
   {
     key: "household",
     label: "HOUSEHOLD ITEMS",
-    objectPos: "83% 44%",
+    image: "/Circular_badge_with_HOME_text_ce59ca0a.jpg",
     keywords: ["mug", "cup", "bottle", "pillow", "blanket", "poster", "canvas", "mat", "candle", "towel", "home"],
   },
 ];
@@ -37,7 +37,7 @@ function matchesCategory(product: Product, category: CategoryKey): boolean {
   if (category === "all") return true;
   const cat = CATEGORIES.find((c) => c.key === category);
   if (!cat) return true;
-  const haystack = `product.title {product.description ?? ""}`.toLowerCase();
+  const haystack = `${product.title} ${product.description ?? ""}`.toLowerCase();
   return cat.keywords.some((kw) => haystack.includes(kw));
 }
 
@@ -68,22 +68,21 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                 className="group flex flex-col items-center text-center focus-visible:outline-none"
               >
                 <div
-                  className={`cyber-ring relative size-52 overflow-hidden rounded-full sm:size-56 lg:size-64 \${
+                  className={`cyber-ring relative size-52 overflow-hidden rounded-full sm:size-56 lg:size-64 ${
                     active ? "shadow-[0_0_40px_rgba(34,211,238,0.45)]" : "opacity-90 group-hover:opacity-100"
                   }`}
                 >
                   <Image
-                    src="/image.png_87868c9f.jpg"
+                    src={cat.image}
                     alt={cat.label}
                     fill
                     unoptimized
                     sizes="256px"
-                    style={{ objectPosition: cat.objectPos }}
-                    className="scale-[3.3] object-cover"
+                    className="object-cover object-center"
                   />
                 </div>
                 <span
-                  className={`display mt-6 text-base tracking-[0.18em] sm:text-lg \${
+                  className={`display mt-6 text-base tracking-[0.18em] sm:text-lg ${
                     active ? "text-accent" : "text-foreground group-hover:text-accent"
                   }`}
                 >
@@ -121,7 +120,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
           <div role="note" className="mb-8 border border-dashed border-accent/60 bg-card p-4 text-sm text-muted-foreground">
             <span className="label-mono mr-2 text-accent">Preview mode:</span>
             {catalog.error
-              ? `Couldn't load Printify products (\${catalog.error}). Showing sample items.`
+              ? `Couldn't load Printify products (${catalog.error}). Showing sample items.`
               : "Showing sample products. Add PRINTIFY_API_TOKEN to your environment variables to sync your live Printify shop."}
           </div>
         )}
