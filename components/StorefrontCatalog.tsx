@@ -8,11 +8,11 @@ import { CATEGORIES, type Category } from "@/lib/categories";
 import { prefersReducedMotion, usePageTransition } from "./PageTransition";
 import ShopSection from "./ShopSection";
 
-/* ------------------------------ Burst effect ------------------------------ */
+/* ------------------------------ Ink burst effect ------------------------------ */
 
-// Timeline (ms from the click). The glitch wipe itself lives in PageTransition.tsx.
-const WIPE_START = 450; // particle burst plays first, then the screen wipes and the page changes
-const BURST_END = 900; // particles are finished, remove the burst
+// Timeline (ms from the click). The page whip + dark gap live in PageTransition.tsx.
+const GO_AT = 450; // the burst plays first, then the page whips away to the right
+const BURST_END = 1000; // burst is finished, remove it
 
 // Deterministic pseudo-random so the burst looks the same on every render.
 function seeded(i: number, n: number): number {
@@ -20,31 +20,72 @@ function seeded(i: number, n: number): number {
   return x - Math.floor(x);
 }
 
-const PALETTE = ["#22d3ee", "#c084fc", "#818cf8"];
+const r1 = (n: number) => Math.round(n * 10) / 10;
 
-const PARTICLES = Array.from({ length: 30 }, (_, i) => ({
-  angle: Math.round((i / 30) * 360 + seeded(i, 1) * 10),
-  distance: 110 + Math.round(seeded(i, 2) * 170),
-  size: 3 + Math.round(seeded(i, 3) * 4),
-  color: PALETTE[i % PALETTE.length],
-  delay: Math.round(seeded(i, 4) * 140),
+const CYAN = "#22d3ee";
+const MAGENTA = "#c084fc";
+const VIOLET = "#818cf8";
+
+// Curling "ink" tendrils. Drawn in a 200x200 box; the circle itself has a radius of about 24 in it.
+const TENDRILS = Array.from({ length: 30 }, (_, i) => {
+  const a = (i / 30) * Math.PI * 2 + (seeded(i, 11) - 0.5) * 0.2;
+  const dir = [Math.cos(a), Math.sin(a)];
+  const perp = [-dir[1], dir[0]];
+  const start = 27;
+  const end = 44 + seeded(i, 12) * 34;
+  const side = (i % 2 === 0 ? 1 : -1) * (6 + seeded(i, 13) * 12);
+  const at = (d: number, off: number) => [100 + dir[0] * d + perp[0] * off, 100 + dir[1] * d + perp[1] * off];
+  const p0 = at(start, 0);
+  const c1 = at(start + (end - start) * 0.35, side * 0.6);
+  const c2 = at(start + (end - start) * 0.8, -side * 0.9);
+  const p1 = at(end, side * 0.3);
+  return {
+    d: `M${r1(p0[0])} ${r1(p0[1])} C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(p1[0])} ${r1(p1[1])}`,
+    width: r1(0.8 + seeded(i, 14) * 1.2),
+    color: i % 2 === 0 ? CYAN : MAGENTA,
+    delay: Math.round(seeded(i, 15) * 90),
+  };
+});
+
+// Small droplets thrown outward.
+const DROPLETS = Array.from({ length: 150 }, (_, i) => ({
+  angle: Math.round(seeded(i, 21) * 360),
+  from: 13 + Math.round(seeded(i, 22) * 4),
+  to: 19 + Math.round(seeded(i, 23) * 29), // percent of the burst width
+  size: 2 + Math.round(seeded(i, 24) * 5),
+  color: [CYAN, MAGENTA, VIOLET, CYAN][i % 4],
+  delay: 40 + Math.round(seeded(i, 25) * 200),
 }));
 
-/** Cyan / magenta particle burst that fires off the clicked circle. */
-function Burst() {
+/** Big cyan / magenta ink splash that fires off the clicked circle. */
+function InkBurst() {
   return (
-    <span aria-hidden="true" className="burst">
-      <span className="burst-flash" />
-      <span className="burst-rays" />
-      <span className="burst-rays burst-rays-alt" />
-      {PARTICLES.map((p, i) => (
+    <span aria-hidden="true" className="ink-burst">
+      <span className="ink-flash" />
+      <span className="ink-rays" />
+      <span className="ink-rays ink-rays-alt" />
+
+      <svg className="ink-tendrils" viewBox="0 0 200 200" focusable="false">
+        {TENDRILS.map((t, i) => (
+          <path
+            key={i}
+            d={t.d}
+            pathLength={100}
+            className="ink-t"
+            style={{ stroke: t.color, color: t.color, strokeWidth: t.width, animationDelay: `${t.delay}ms` }}
+          />
+        ))}
+      </svg>
+
+      {DROPLETS.map((p, i) => (
         <span
           key={i}
-          className="burst-p"
+          className="ink-p"
           style={
             {
               "--a": `${p.angle}deg`,
-              "--d": `${p.distance}px`,
+              "--r0": p.from,
+              "--r": p.to,
               "--s": `${p.size}px`,
               "--c": p.color,
               animationDelay: `${p.delay}ms`,
@@ -81,7 +122,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
 
     const href = `/collections/${cat.key}`;
 
-    // Reduce motion: skip the burst and wipe, just open the page.
+    // Reduce motion: skip the burst and the whip, just open the page.
     if (prefersReducedMotion()) {
       go(href);
       return;
@@ -89,7 +130,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
 
     busy.current = true;
     setBurstKey(cat.key);
-    later(() => go(href), WIPE_START);
+    later(() => go(href), GO_AT);
     later(() => setBurstKey(null), BURST_END);
     later(() => {
       busy.current = false;
@@ -122,7 +163,7 @@ export default function StorefrontCatalog({ catalog }: { catalog: CatalogResult 
                     className="scale-[1.45] object-cover object-center"
                   />
                 </div>
-                {burstKey === cat.key && <Burst />}
+                {burstKey === cat.key && <InkBurst />}
               </div>
               <span className="display mt-4 text-sm tracking-[0.18em] text-foreground group-hover:text-accent sm:text-base">
                 {cat.label}
