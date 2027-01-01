@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { CatalogResult, Product } from "@/lib/types";
 import ProductCard from "./ProductCard";
 
@@ -9,24 +10,31 @@ export default function ShopSection({
   catalog,
   products,
   title,
+  heading,
   reveal = false,
   emptyHint = "Try selecting another category above or view all items.",
 }: {
   catalog: CatalogResult;
   products: Product[];
-  title: string;
+  title?: string;
+  /** Replaces the small title row (used by the big neon title on category pages). It must contain the h2 with id="shop-title". */
+  heading?: ReactNode;
   /** Play the staggered card entrance (used on category pages). */
   reveal?: boolean;
   emptyHint?: string;
 }) {
   return (
     <section id="shop" aria-labelledby="shop-title" className="w-full pt-6">
-      <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
-        <h2 id="shop-title" className="display text-lg tracking-[0.2em] sm:text-xl">
-          {title}
-        </h2>
-        <p className="label-mono text-muted-foreground">{String(products.length).padStart(2, "0")} ITEMS</p>
-      </div>
+      {heading ? (
+        <div className="mb-6">{heading}</div>
+      ) : (
+        <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
+          <h2 id="shop-title" className="display text-lg tracking-[0.2em] sm:text-xl">
+            {title}
+          </h2>
+          <p className="label-mono text-muted-foreground">{String(products.length).padStart(2, "0")} ITEMS</p>
+        </div>
+      )}
 
       {catalog.source === "mock" && (
         <div role="note" className="mb-5 border border-dashed border-accent/60 bg-card p-4 text-sm text-muted-foreground">
