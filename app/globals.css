@@ -1,112 +1,50 @@
-@import "tailwindcss";
-
-:root {
-  color-scheme: dark;
-
-  --background: #050508;
-  --foreground: #f4f4fb;
-  --card: #0d0e14;
-  --card-foreground: #f4f4fb;
-  --primary: #f4f4fb;
-  --on-primary: #050508;
-  --secondary: #c4c5e0;
-  --accent: #22d3ee;
-  --on-accent: #050508;
-  --muted: #12141f;
-  --muted-foreground: #9498b8;
-  --border: #1e2030;
-  --control: #4a4d6b;
-  --destructive: #fb7185;
-  --ring: #22d3ee;
-  --stage: #11131c;
-  --inverse: #0a0b10;
-  --on-inverse: #f4f4fb;
-
-  --brand-gradient: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-on-primary: var(--on-primary);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-control: var(--control);
-  --color-destructive: var(--destructive);
-  --color-ring: var(--ring);
-  --color-stage: var(--stage);
-  --color-inverse: var(--inverse);
-  --color-on-inverse: var(--on-inverse);
-
-  --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    background-image:
-      radial-gradient(circle at 20% 35%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
-      radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
-    background-position: center top;
-    -webkit-font-smoothing: antialiased;
-  }
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
-  button,
-  [role="button"],
-  summary,
-  label[for],
-  select,
-  a[href] {
-    cursor: pointer;
-  }
-}
-
-@utility display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-@utility label-mono {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.cyber-ring {
+.cyber-card {
   position: relative;
-  background: #08090f;
+  background: #0d0e14;
+  border: 1px solid #1e2030;
 }
-.cyber-ring::before {
+.cyber-card:hover {
+  border-color: transparent;
+  box-shadow: 0 0 28px -4px rgba(34, 211, 238, 0.35), 0 0 28px -4px rgba(192, 132, 252, 0.35);
+}
+.cyber-card:hover::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -1.5px;
   border-radius: inherit;
-  padding: 2px;
-  background: linear-gradient(135deg, #22d3ee, #6366f1, #c084fc);
+  padding: 1.5px;
+  background: linear-gradient(135deg, #22d3ee, #818cf8, #c084fc);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite:
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.drawer-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+.drawer-overlay[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.drawer-panel {
+  transform: translateX(100%);
+  visibility: hidden;
+}
+.drawer-panel[data-open="true"] {
+  transform: none;
+  visibility: visible;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
