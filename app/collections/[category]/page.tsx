@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ShopSection from "@/components/ShopSection";
+import NeonTitle from "@/components/NeonTitle";
 import { CATEGORIES, getCategory, matchesCategory } from "@/lib/categories";
 import { getCatalog } from "@/lib/printify";
 import { SITE } from "@/lib/site";
@@ -38,7 +39,7 @@ export default async function CategoryPage({ params }: Props) {
           <ShopSection
             catalog={catalog}
             products={products}
-            title={cat.label}
+            heading={<NeonTitle label={cat.label} />}
             reveal
             emptyHint="Nothing in this category yet. Try another collection from the home page."
           />
